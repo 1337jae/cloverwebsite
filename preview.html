@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clover Systems | Legal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #4FAE51;
+    --background: #090D0A;
+    --surface: #101712;
+    --border: #202B22;
+    --text: #F1F5F1;
+    --muted: #89958B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: var(--green);
+    filter: blur(180px);
+    opacity: .09;
+    top: -250px;
+    left: 35%;
+    pointer-events: none;
+}
+
+nav {
+    height: 75px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9%;
+    background: rgba(9,13,10,.8);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -.5px;
+}
+
+.logo-icon {
+    width: 35px;
+    height: 35px;
+    background: rgba(79,174,81,.15);
+    border: 1px solid rgba(79,174,81,.3);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    font-size: 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px 65px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid rgba(79,174,81,.3);
+    background: rgba(79,174,81,.08);
+    border-radius: 30px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 25px 100px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: linear-gradient(145deg, #131C15, #0E130F);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(79,174,81,.5);
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: rgba(79,174,81,.12);
+    color: var(--green);
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.card a {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.document {
+    display: none;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 25px 100px;
+    animation: appear .3s ease;
+}
+
+.document.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.back {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-block;
+    margin-bottom: 35px;
+}
+
+.document h1 {
+    font-size: 38px;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.updated {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.document section {
+    padding: 23px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.document h2 {
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.document p, .document li {
+    color: #A4AEA6;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.document ul {
+    padding-left: 22px;
+    margin-top: 10px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 9%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+footer a:hover {
+    color: var(--green);
+}
+
+@media(max-width: 600px) {
+    nav { padding: 0 5%; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 11px; }
+    .cards { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon">♣</div>
+        CLOVER SYSTEMS
+    </div>
+
+    <div class="nav-links">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('privacy')">Privacy</a>
+        <a href="#" onclick="showPage('terms')">Terms</a>
+    </div>
+</nav>
+
+<div id="home">
+    <div class="hero">
+        <div class="tag">♣ CLOVER SYSTEMS</div>
+        <h1>Legal <span>Center.</span></h1>
+        <p>
+            Transparency and trust are important to us.<br>
+            Find our policies and terms of service below.
+        </p>
+    </div>
+
+    <div class="container">
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">⌑</div>
+                <h2>Privacy Policy</h2>
+                <p>
+                    Learn how Clover Systems collects, uses,
+                    stores, and protects information when
+                    you interact with our services.
+                </p>
+                <a href="#" onclick="showPage('privacy')">
+                    Read Privacy Policy →
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚖</div>
+                <h2>Terms of Service</h2>
+                <p>
+                    Review the rules, responsibilities,
+                    and conditions that apply when
+                    using Clover Systems.
+                </p>
+                <a href="#" onclick="showPage('terms')">
+                    Read Terms of Service →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="privacy" class="document">
+    <a class="back" href="#" onclick="showPage('home')">← Back to Home</a>
+
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last Updated: December 17, 2026</p>
+
+    <section>
+        <h2>1. Introduction</h2>
+        <p>
+            Clover Systems respects your privacy. This Privacy Policy
+            explains what information may be collected when you use
+            our services and how that information is handled.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Information We Collect</h2>
+        <p>
+            Depending on the features you use, Clover Systems may
+            collect information such as:
+        </p>
+        <ul>
+            <li>Discord user IDs and server IDs.</li>
+            <li>Server configuration and settings.</li>
+            <li>Command usage and interaction information.</li>
+            <li>Technical information necessary to operate our services.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. How Information Is Used</h2>
+        <p>
+            Information may be used to operate our services,
+            maintain functionality, troubleshoot errors,
+            improve features, and prevent abuse.
+        </p>
+    </section>
+
+    <section>
+        <h2>4. Data Storage and Security</h2>
+        <p>
+            We take reasonable steps to protect information
+            against unauthorized access, disclosure, or misuse.
+            However, no online service can guarantee complete security.
+        </p>
+    </section>
+
+    <section>
+        <h2>5. Data Sharing</h2>
+        <p>
+            We do not sell personal information. Information may
+            be disclosed when required by law or when necessary
+            to operate and protect our services.
+        </p>
+    </section>
+
+    <section>
+        <h2>6. Data Retention and Deletion</h2>
+        <p>
+            Information is retained only as long as necessary
+            for the purposes described in this policy, subject
+            to applicable requirements. You may contact our
+            support team to request deletion of eligible data.
+        </p>
+    </section>
+
+    <section>
+        <h2>7. Third-Party Services</h2>
+        <p>
+            Our services may interact with third-party platforms,
+            including Discord. Their own privacy policies and
+            terms also apply.
+        </p>
+    </section>
+
+    <section>
+        <h2>8. Changes to This Policy</h2>
+        <p>
+            We may update this Privacy Policy when our services
+            or practices change. Updated versions will be
+            published on this page.
+        </p>
+    </section>
+
+    <section>
+        <h2>9. Contact</h2>
+        <p>
+            For privacy questions or data requests, contact
+            the Clover Systems support team through our
+            official support channels.
+        </p>
+    </section>
+</div>
+
+<div id="terms" class="document">
+    <a class="back" href="#" onclick="showPage('home')">← Back to Home</a>
+
+    <h1>Terms of Service</h1>
+    <p class="updated">Last Updated: December 17, 2026</p>
+
+    <section>
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+            By accessing or using Clover Systems, you agree
+            to follow these Terms of Service. If you do not
+            agree, you should discontinue use of our services.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Acceptable Use</h2>
+        <p>You agree not to:</p>
+        <ul>
+            <li>Abuse or exploit any Clover Systems feature.</li>
+            <li>Attempt to disrupt or damage our services.</li>
+            <li>Use our services for illegal activities.</li>
+            <li>Attempt unauthorized access to systems or data.</li>
+            <li>Abuse other users through our services.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>3. Service Availability</h2>
+        <p>
+            We do not guarantee uninterrupted availability.
+            Maintenance, updates, technical difficulties,
+            or external circumstances may temporarily affect
+            our services.
+        </p>
+    </section>
+
+    <section>
+        <h2>4. Modifications</h2>
+        <p>
+            Clover Systems reserves the right to modify,
+            update, suspend, or discontinue features at
+            any time.
+        </p>
+    </section>
+
+    <section>
+        <h2>5. Termination</h2>
+        <p>
+            Access to our services may be restricted or
+            terminated if a user violates these Terms
+            or abuses our services.
+        </p>
+    </section>
+
+    <section>
+        <h2>6. Disclaimer</h2>
+        <p>
+            Clover Systems is provided on an "as is" and
+            "as available" basis, without guarantees that
+            the service will always be available, secure,
+            or error-free.
+        </p>
+    </section>
+
+    <section>
+        <h2>7. Limitation of Liability</h2>
+        <p>
+            To the extent permitted by applicable law,
+            Clover Systems is not liable for indirect,
+            incidental, or consequential damages resulting
+            from the use or inability to use our services.
+        </p>
+    </section>
+
+    <section>
+        <h2>8. Changes to Terms</h2>
+        <p>
+            We may revise these Terms at any time.
+            Continued use after updated Terms are published
+            constitutes acceptance of the changes, where
+            permitted by applicable law.
+        </p>
+    </section>
+
+    <section>
+        <h2>9. Contact</h2>
+        <p>
+            For questions about these Terms, contact
+            the Clover Systems support team through
+            our official support channels.
+        </p>
+    </section>
+</div>
+
+<footer>
+    <span>© 2026 Clover Systems. All rights reserved.</span>
+    <div>
+        <a href="#" onclick="showPage('privacy')">Privacy Policy</a>
+        <a href="#" onclick="showPage('terms')">Terms of Service</a>
+    </div>
+</footer>
+
+<script>
+function showPage(page) {
+    document.getElementById('home').style.display =
+        page === 'home' ? 'block' : 'none';
+
+    document.querySelectorAll('.document').forEach(el => {
+        el.classList.remove('active');
+    });
+
+    if (page !== 'home') {
+        document.getElementById(page).classList.add('active');
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
