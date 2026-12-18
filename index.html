@@ -4,11 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clover Systems | Legal</title>
+<meta name="theme-color" content="#090D0A">
+<meta name="description" content="Clover Systems - Legal Center">
+<title>Clover Systems | Legal Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
     --green: #4FAE51;
     --background: #090D0A;
@@ -24,11 +28,16 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background: var(--background);
     color: var(--text);
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 body::before {
@@ -42,6 +51,7 @@ body::before {
     top: -250px;
     left: 35%;
     pointer-events: none;
+    z-index: -1;
 }
 
 nav {
@@ -51,7 +61,7 @@ nav {
     align-items: center;
     justify-content: space-between;
     padding: 0 9%;
-    background: rgba(9,13,10,.8);
+    background: rgba(9,13,10,.85);
     backdrop-filter: blur(15px);
     position: sticky;
     top: 0;
@@ -63,20 +73,20 @@ nav {
     align-items: center;
     gap: 12px;
     font-weight: 800;
-    font-size: 18px;
+    font-size: 17px;
     letter-spacing: -.5px;
 }
 
 .logo-icon {
-    width: 35px;
-    height: 35px;
+    width: 36px;
+    height: 36px;
     background: rgba(79,174,81,.15);
     border: 1px solid rgba(79,174,81,.3);
     border-radius: 10px;
     display: grid;
     place-items: center;
     color: var(--green);
-    font-size: 20px;
+    font-size: 21px;
 }
 
 .nav-links {
@@ -91,18 +101,19 @@ nav {
     transition: .2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--green);
 }
 
 .hero {
     text-align: center;
-    padding: 100px 20px 65px;
+    padding: 110px 20px 75px;
 }
 
 .tag {
     display: inline-block;
-    padding: 8px 14px;
+    padding: 8px 15px;
     border: 1px solid rgba(79,174,81,.3);
     background: rgba(79,174,81,.08);
     border-radius: 30px;
@@ -114,7 +125,7 @@ nav {
 }
 
 .hero h1 {
-    font-size: clamp(38px, 6vw, 62px);
+    font-size: clamp(38px, 6vw, 65px);
     font-weight: 800;
     letter-spacing: -3px;
 }
@@ -133,7 +144,7 @@ nav {
 .container {
     max-width: 1000px;
     margin: auto;
-    padding: 0 25px 100px;
+    padding: 0 25px 110px;
 }
 
 .cards {
@@ -146,25 +157,26 @@ nav {
     background: linear-gradient(145deg, #131C15, #0E130F);
     border: 1px solid var(--border);
     border-radius: 15px;
-    padding: 30px;
+    padding: 32px;
     transition: .25s;
 }
 
 .card:hover {
     transform: translateY(-5px);
     border-color: rgba(79,174,81,.5);
+    box-shadow: 0 10px 40px rgba(0,0,0,.2);
 }
 
 .card-icon {
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
     border-radius: 11px;
     display: grid;
     place-items: center;
     background: rgba(79,174,81,.12);
     color: var(--green);
-    font-size: 21px;
-    margin-bottom: 22px;
+    font-size: 22px;
+    margin-bottom: 23px;
 }
 
 .card h2 {
@@ -194,7 +206,7 @@ nav {
     display: none;
     max-width: 850px;
     margin: auto;
-    padding: 35px 25px 100px;
+    padding: 45px 25px 110px;
     animation: appear .3s ease;
 }
 
@@ -203,8 +215,14 @@ nav {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .back {
@@ -215,8 +233,12 @@ nav {
     margin-bottom: 35px;
 }
 
+.back:hover {
+    text-decoration: underline;
+}
+
 .document h1 {
-    font-size: 38px;
+    font-size: 40px;
     letter-spacing: -1.5px;
     margin-bottom: 12px;
 }
@@ -228,7 +250,7 @@ nav {
 }
 
 .document section {
-    padding: 23px 0;
+    padding: 24px 0;
     border-bottom: 1px solid var(--border);
 }
 
@@ -237,7 +259,8 @@ nav {
     margin-bottom: 13px;
 }
 
-.document p, .document li {
+.document p,
+.document li {
     color: #A4AEA6;
     font-size: 13px;
     line-height: 1.9;
@@ -253,6 +276,7 @@ footer {
     padding: 30px 9%;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     color: var(--muted);
     font-size: 12px;
 }
@@ -260,7 +284,8 @@ footer {
 footer a {
     color: var(--muted);
     text-decoration: none;
-    margin-left: 18px;
+    margin-left: 20px;
+    transition: .2s;
 }
 
 footer a:hover {
@@ -268,11 +293,43 @@ footer a:hover {
 }
 
 @media(max-width: 600px) {
-    nav { padding: 0 5%; }
-    .nav-links { gap: 12px; }
-    .nav-links a { font-size: 11px; }
-    .cards { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 15px; }
+    nav {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 80px 20px 55px;
+    }
+
+    .document h1 {
+        font-size: 32px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+    }
+
+    footer a {
+        margin: 0 8px;
+    }
 }
 </style>
 </head>
@@ -280,17 +337,21 @@ footer a:hover {
 <body>
 
 <nav>
-    <div class="logo">
-        <div class="logo-icon">♣</div>
-        CLOVER SYSTEMS
-    </div>
+    <a href="#" onclick="navigate('home')" style="text-decoration:none;color:inherit">
+        <div class="logo">
+            <div class="logo-icon">♣</div>
+            CLOVER SYSTEMS
+        </div>
+    </a>
 
     <div class="nav-links">
-        <a href="#" onclick="showPage('home')">Home</a>
-        <a href="#" onclick="showPage('privacy')">Privacy</a>
-        <a href="#" onclick="showPage('terms')">Terms</a>
+        <a href="#" onclick="navigate('home')" id="homeLink">Home</a>
+        <a href="#privacy-policy" onclick="navigate('privacy')" id="privacyLink">Privacy</a>
+        <a href="#terms-of-service" onclick="navigate('terms')" id="termsLink">Terms</a>
     </div>
 </nav>
+
+<main>
 
 <div id="home">
     <div class="hero">
@@ -304,6 +365,7 @@ footer a:hover {
 
     <div class="container">
         <div class="cards">
+
             <div class="card">
                 <div class="card-icon">⌑</div>
                 <h2>Privacy Policy</h2>
@@ -312,7 +374,7 @@ footer a:hover {
                     stores, and protects information when
                     you interact with our services.
                 </p>
-                <a href="#" onclick="showPage('privacy')">
+                <a href="#privacy-policy" onclick="navigate('privacy')">
                     Read Privacy Policy →
                 </a>
             </div>
@@ -325,16 +387,18 @@ footer a:hover {
                     and conditions that apply when
                     using Clover Systems.
                 </p>
-                <a href="#" onclick="showPage('terms')">
+                <a href="#terms-of-service" onclick="navigate('terms')">
                     Read Terms of Service →
                 </a>
             </div>
+
         </div>
     </div>
 </div>
 
 <div id="privacy" class="document">
-    <a class="back" href="#" onclick="showPage('home')">← Back to Home</a>
+
+    <a class="back" href="#" onclick="navigate('home')">← Back to Home</a>
 
     <h1>Privacy Policy</h1>
     <p class="updated">Last Updated: December 17, 2026</p>
@@ -425,10 +489,12 @@ footer a:hover {
             official support channels.
         </p>
     </section>
+
 </div>
 
 <div id="terms" class="document">
-    <a class="back" href="#" onclick="showPage('home')">← Back to Home</a>
+
+    <a class="back" href="#" onclick="navigate('home')">← Back to Home</a>
 
     <h1>Terms of Service</h1>
     <p class="updated">Last Updated: December 17, 2026</p>
@@ -520,13 +586,17 @@ footer a:hover {
             our official support channels.
         </p>
     </section>
+
 </div>
+
+</main>
 
 <footer>
     <span>© 2026 Clover Systems. All rights reserved.</span>
+
     <div>
-        <a href="#" onclick="showPage('privacy')">Privacy Policy</a>
-        <a href="#" onclick="showPage('terms')">Terms of Service</a>
+        <a href="#privacy-policy" onclick="navigate('privacy')">Privacy Policy</a>
+        <a href="#terms-of-service" onclick="navigate('terms')">Terms of Service</a>
     </div>
 </footer>
 
@@ -543,8 +613,46 @@ function showPage(page) {
         document.getElementById(page).classList.add('active');
     }
 
+    document.querySelectorAll('.nav-links a').forEach(el => {
+        el.classList.remove('active');
+    });
+
+    const activeLink = document.getElementById(
+        page === 'privacy' ? 'privacyLink' :
+        page === 'terms' ? 'termsLink' : 'homeLink'
+    );
+
+    if (activeLink) activeLink.classList.add('active');
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+function navigate(page) {
+    const hash = page === 'privacy' ? '#privacy-policy' :
+                 page === 'terms' ? '#terms-of-service' : '';
+
+    if (location.hash !== hash) {
+        history.pushState(null, '', hash || location.pathname);
+    }
+
+    showPage(page);
+}
+
+function loadPage() {
+    const hash = location.hash;
+
+    if (hash === '#privacy-policy') {
+        showPage('privacy');
+    } else if (hash === '#terms-of-service') {
+        showPage('terms');
+    } else {
+        showPage('home');
+    }
+}
+
+window.addEventListener('DOMContentLoaded', loadPage);
+window.addEventListener('popstate', loadPage);
+window.addEventListener('hashchange', loadPage);
 </script>
 
 </body>
